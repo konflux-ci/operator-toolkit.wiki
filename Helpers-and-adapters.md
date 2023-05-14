@@ -1,0 +1,1 @@
+Before start introducing the concepts of helpers and adapter, let's talk briefly about the reconcile loop.
