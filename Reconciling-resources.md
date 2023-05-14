@@ -14,11 +14,15 @@ func (p *PodReconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.R
 ```
 Given that all the actions to reach a resource desired state are going to run within the Reconcile function, it's extremely important to reduce the [spaguetti code](https://en.wikipedia.org/wiki/Spaghetti_code) and invest on writing easy to maintain code.
 
-So, what's a good way to do this? A good pattern is to have idempotent subroutines. Each of the subroutines performs one of the actions the controller needs to take when a resources is created or when a resource changes.
-
+So, what's a good way to do this? A good pattern is to have idempotent subroutines, or how they are called in this framework, `Operations` which is one of the pillars when writing adapters.
 # Writing an Adapter
 
 Although there's nothing in operator-toolkit defining this name, `Adapter` is an important term wrapping up two helpers: Operations and results.
+
+## Operations
+
+Each of the subroutines will perform one of the actions the controller needs to take when a resources is created or when a resource changes. In addition each of those subroutines is idempotent, checking if an action needs to be taken, and performing it when required. If that action has already been performed, the corresponding subroutine just does nothing.
+
 
 # Using the Handler
 
