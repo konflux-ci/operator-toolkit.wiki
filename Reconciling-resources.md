@@ -21,8 +21,10 @@ Although there's nothing in operator-toolkit defining this name, `Adapter` is an
 
 ## Operations
 
+_**REWRITE**_
 Each of the subroutines will perform one of the actions the controller needs to take when a resources is created or when a resource changes. In addition each of those subroutines is idempotent, checking if an action needs to be taken, and performing it when required. If that action has already been performed, the corresponding subroutine just does nothing.
 
+## Results
 
 # Using the Handler
 
