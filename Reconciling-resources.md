@@ -12,7 +12,7 @@ func (p *PodReconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.R
 }
 
 ```
-Given that all the actions to reach a resource's desired state are going to run within the Reconcile function, it's extremely important to reduce the [spaguetti code](https://en.wikipedia.org/wiki/Spaghetti_code) and invest on writing easy to maintain code.
+Given that all the actions to reach a resource desired state are going to run within the Reconcile function, it's extremely important to reduce the [spaguetti code](https://en.wikipedia.org/wiki/Spaghetti_code) and invest on writing easy to maintain code.
 
 So, what's a good way to do this? A good pattern is to have idempotent subroutines. Each of the subroutines performs one of the actions the controller needs to take when a resources is created or when a resource changes.
 
