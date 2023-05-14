@@ -26,7 +26,7 @@ Each of the subroutines will perform one of the actions the controller needs to 
 
 ## Results
 
-Every operation will return a single result, but there are results than can be used within an operation. Those are:
+Every operation will return a single result, but there are seven results than can be used within an operation. Those are:
 
 * `ContinueProcessing`:
 * `Requeue`:
