@@ -26,6 +26,16 @@ Each of the subroutines will perform one of the actions the controller needs to 
 
 ## Results
 
+Every operation will return a single result, but there are results than can be used within an operation. Those are:
+
+* `ContinueProcessing`:
+* `Requeue`:
+* `RequeueAfter`:
+* `RequeueOnErrorOrContinue`:
+* `RequeueOnErrorOrStop`:
+* `RequeueWithError`:
+* `StopProcessing`:
+
 # Using the Handler
 
 The operator-toolkit `Handler` is a function that runs within the `Reconcile` method and that will execute the `Operations` defined in the [Adapter](#writing-an-adapter).
