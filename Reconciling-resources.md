@@ -18,6 +18,8 @@ So, what's a good way to do this? A good pattern is to have idempotent subroutin
 
 # Writing an Adapter
 
+Although there's nothing in operator-toolkit defining this name, `Adapter` is an important term wrapping up two helpers: Operations and results.
+
 # Using the Handler
 
 The operator-toolkit `Handler` is a function that runs within the `Reconcile` method and that will execute the `Operations` defined in the [Adapter](#writing-an-adapter).
