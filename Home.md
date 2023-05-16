@@ -2,12 +2,13 @@ Welcome to operator-toolkit, a framework and a collection of helpers to construc
 
 # Getting started
 
-Before using any of the solutions offered by operator-toolkit, you are going to need a Kubernetes operator.
+Prior to making use of any of the solutions provided by operator-toolkit, it is essential to have a functioning Kubernetes operator in place.
 
-If you already have and existing operator, you are good to go. If not, you can start by downloading [Operator-SDK](https://sdk.operatorframework.io/), an opensource toolkit that helps creating operators based on Go (language that we'll use), Ansible and Helm.
+If you already possess an existing operator, you are all set to proceed. However, if you do not have one, you can initiate the process by downloading [Operator-SDK](https://sdk.operatorframework.io/), an open-source toolkit designed to facilitate the creation of operators. Operator-SDK supports multiple languages including Go (which we will be using), Ansible, and Helm.
 
-Once downloaded, follow their [quickstart](https://sdk.operatorframework.io/docs/building-operators/golang/quickstart/) to set everything up.
+Once you have successfully downloaded Operator-SDK, follow their comprehensive [quickstart](https://sdk.operatorframework.io/docs/building-operators/golang/quickstart/) to effortlessly set up your development environment and get started on the right foot.
 
-# Now what?
 
-Your operator is up and running, so this is a good moment to start reading about helpers and adapters, the soul of operator-toolkit, which will allow you to have shorter and cleaner reconcile functions.
+# What's next?
+
+Now that your operator is up and running, it's a perfect moment to explore the essence of operator-toolkit: Controllers, helpers and adapters. These components serve as the core building blocks that empower you to craft concise and elegant reconcile functions. By delving into the details of helpers and adapters, you'll discover how to streamline your code, resulting in shorter and more maintainable implementations.
