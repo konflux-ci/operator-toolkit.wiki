@@ -11,4 +11,4 @@ Once you have successfully downloaded Operator-SDK, follow their comprehensive [
 
 # What's next?
 
-Now that your operator is up and running, it's a perfect moment to explore the essence of operator-toolkit: Controllers, helpers and adapters. These components serve as the core building blocks that empower you to craft concise and elegant reconcile functions. By delving into the details of helpers and adapters, you'll discover how to streamline your code, resulting in shorter and more maintainable implementations.
+Now that your operator is up and running, it's a perfect moment to explore the essence of operator-toolkit: [defining controllers](https://github.com/davidmogar/operator-toolkit/wiki/Defining-and-registering-controllers) and [reconciling resources](https://github.com/davidmogar/operator-toolkit/wiki/Reconciling-resources) by using helpers and adapters. These components serve as the core building blocks that empower you to craft concise and elegant reconcile functions. By delving into the details of helpers and adapters, you'll discover how to streamline your code, resulting in shorter and more maintainable implementations.
