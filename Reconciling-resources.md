@@ -4,7 +4,7 @@ Before start introducing the concepts of helpers and adapters, let's talk briefl
 
 Controllers are the core of Kubernetes, and of any operator. The job of a controller is to ensure that, for any given resources, the actual state  matches the desired one. The process of a controller taking the necessary actions to reach a desired state it's called reconciliation, and it occurs in the reconciliation loop.
 
-Each controller is responsible for managing a specific part of the cluster's behavior. The controller manager runs a control loop that allows each controller to run by invoking its Reconcile() method, which looks like the following:
+Each controller is responsible for managing a specific part of the cluster's behavior. The controller manager runs a control loop that allows each controller to run by invoking its ºReconcile()º method, which looks like the following:
 
 ```go
 func (c *Controller) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Result, error) {
