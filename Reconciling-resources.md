@@ -38,7 +38,7 @@ The `EnsureFinalizersAreCalled` operation in the example above shows the signatu
 * No arguments are passed when called.
 * They return an `OperationResults` and an error.
 
-For now, let's focus on what OperationResults are.
+For now, let's focus on what results are.
 
 ## OperationResults
 
