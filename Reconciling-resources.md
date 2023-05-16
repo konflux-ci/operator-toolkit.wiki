@@ -1,4 +1,4 @@
-Before introducing the concepts of helpers and adapters, let's talk briefly about the reconciliation loop.
+The operator-toolkit framework uses two components to reconcile resources. The first component is the `Handler`, a function responsible for executing a set of operations defined by the operator developers. The second component is the `Adapter`, which encompass a collection of operations designed to bring a given resource to its intended state. However, before jumping into these concepts, let's talk briefly about the reconciliation loop.
 
 # The reconciliation loop
 
