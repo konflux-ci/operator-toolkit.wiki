@@ -27,12 +27,16 @@ As mentioned earlier, ensuring a robust Reconcile function is crucial, and one e
 Within the operator-toolkit framework, these subroutines are referred to as `Operations` and are defined inside the adapters. To provide a concrete example, consider the following operation:
 
 ```go
-func (a *adapter) EnsureFinalizersAreCalled() (reconciler.OperationResult, error) {
+func (a *adapter) EnsureFooIsProcessed() (reconciler.OperationResult, error) {
+    if a.foo.IsProcessed() {
+        return controller.ContinueProcessing()
+    }
+	
     ...
 }
 ```
 
-The `EnsureFinalizersAreCalled` operation in the example above shows the signature of operations:
+The `EnsureFooIsProcessed` operation in the example above shows the signature of operations:
 
 * Operations are exported methods attached to an `Adapter`.
 * No arguments are passed when called.
