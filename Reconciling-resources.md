@@ -2,9 +2,9 @@ Before introducing the concepts of helpers and adapters, let's talk briefly abou
 
 # The reconciliation loop
 
-Controllers are the core of Kubernetes, and of any operator. The job of a controller is to ensure that, for any given resources, the actual state  matches the desired one. The process of a controller taking the necessary actions to reach a desired state it's called reconciliation, and it occurs in the reconciliation loop.
+Controllers are the core of Kubernetes, and of any operator. The job of a controller is to ensure that, for any resources it is configured to watch, the actual state matches the desired one. The process of a controller taking the necessary actions to reach a desired state it's called reconciliation, and it occurs in the reconciliation loop.
 
-Each controller is responsible for managing a specific part of the cluster's behavior. The controller manager runs a control loop that allows each controller to run by invoking its `Reconcile()` method, which looks like the following:
+Each controller is responsible for managing the state of a specific resource. The controller manager runs a control loop that allows each controller to run by invoking its `Reconcile()` method, which looks like the following:
 
 ```go
 func (c *Controller) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Result, error) {
@@ -12,7 +12,7 @@ func (c *Controller) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Resu
 }
 
 ```
-Given that all the actions to reach a resource desired state are going to run within the Reconcile function, it's extremely important to reduce the amount of [spaguetti code](https://en.wikipedia.org/wiki/Spaghetti_code) and invest on writing easy to maintain code.
+Given that all the actions to reach a resource's desired state are going to run within the Reconcile function, it's extremely important to reduce the amount of [spaghetti code](https://en.wikipedia.org/wiki/Spaghetti_code) and invest in writing code that is easy to maintain.
 
 So, what's a good way to do this? A good pattern is to have idempotent subroutines, or how they are called in this framework, `Operations` which is one of the pillars when writing adapters.
 
@@ -24,7 +24,7 @@ Although there's nothing in operator-toolkit defining this name, `Adapter` is an
 
 As mentioned earlier, ensuring a robust Reconcile function is crucial, and one effective approach is through the utilization of subroutines. Each subroutine is responsible for executing a specific action required by the controller upon the creation or modification of a resource. Moreover, these subroutines exhibit idempotency by examining the necessity of an action and executing it only when necessary. If a particular action has already been executed, the corresponding subroutine simply remains inert.
 
-Within the operator-toolkit framework, these subroutines are referred to as `Operations` or and are defined inside the adapters. To provide a concrete example, consider the following example of an operation:
+Within the operator-toolkit framework, these subroutines are referred to as `Operations` and are defined inside the adapters. To provide a concrete example, consider the following operation:
 
 ```go
 func (a *adapter) EnsureFinalizersAreCalled() (reconciler.OperationResult, error) {
@@ -36,28 +36,27 @@ The `EnsureFinalizersAreCalled` operation in the example above shows the signatu
 
 * Operations are exported methods attached to an `Adapter`.
 * No arguments are passed when called.
-* They return an `OperationResults` and an error.
+* They return an `OperationResult` and an error.
 
 For now, let's focus on what results are.
 
 ## OperationResults
 
-Every operation will return a single result, but there are seven results than can be used within an operation and that will affect the processing of the Handler operations in different ways. Those are:
+Every operation will return a single result, but there are seven results than can be used within an operation and that will affect the processing of the operations in different ways. They are:
 
-| Result                     | Behavior                                                                                                                  |
-|----------------------------|---------------------------------------------------------------------------------------------------------------------------|
-| `ContinueProcessing`       | Continue processing the rest of operations defined in the Handler.                                                        |
-| `Requeue`                  | Requeue the request.                                                                                                      |
-| `RequeueAfter`             | Requeue the request after the specified delay.                                                                            |
-| `RequeueOnErrorOrContinue` | Requeue the request if something failed or continue processing the rest of operations.                                    |
-| `RequeueOnErrorOrStop`     | Requeue the request if something failed or stop the reconciliation, preventing the execution of the remaining operations. |
-| `RequeueWithError`         | Requeue the request with the given error.                                                                                 |
-| `StopProcessing`           | Stop the reconciliation, preventing the execution of the remaining operations.                                            |
-
+| Result                     | Behavior                                                                                                                                       |
+|----------------------------|------------------------------------------------------------------------------------------------------------------------------------------------|
+| `ContinueProcessing`       | Continue processing the rest of operations defined in the Handler.                                                                             |
+| `Requeue`                  | Requeue the request.                                                                                                                           |
+| `RequeueAfter`             | Requeue the request after the specified delay.                                                                                                 |
+| `RequeueOnErrorOrContinue` | Requeue the request if something failed or continue processing the rest of operations.                                                         |
+| `RequeueOnErrorOrStop`     | Requeue the request if something failed or force the reconciliation to stop immediately, preventing the execution of the remaining operations. |
+| `RequeueWithError`         | Requeue the request with the given error.                                                                                                      |
+| `StopProcessing`           | Force the reconciliation to stop immediately, preventing the execution of the remaining operations.                                            |
 
 ## Adapters
 
-Previously, it was mentioned that the concept of `Adapter` is not explicitly defined within the framework, although all operations are associated with an instance of it. Now, let's explore what these adapters actually are.
+Previously, it was mentioned that the concept of an `Adapter` is not explicitly defined within the framework, although all operations are associated with an instance of it. Now, let's explore what these adapters actually are.
 
 Operations do not receive any arguments, yet it is still crucial to access certain information during the resource reconciliation process. This includes the client, context, and the resource itself, among other relevant information.
 
