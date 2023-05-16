@@ -12,7 +12,7 @@ func (c *Controller) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Resu
 }
 
 ```
-Given that all the actions to reach a resource desired state are going to run within the Reconcile function, it's extremely important to reduce the [spaguetti code](https://en.wikipedia.org/wiki/Spaghetti_code) and invest on writing easy to maintain code.
+Given that all the actions to reach a resource desired state are going to run within the Reconcile function, it's extremely important to reduce the amount of [spaguetti code](https://en.wikipedia.org/wiki/Spaghetti_code) and invest on writing easy to maintain code.
 
 So, what's a good way to do this? A good pattern is to have idempotent subroutines, or how they are called in this framework, `Operations` which is one of the pillars when writing adapters.
 
