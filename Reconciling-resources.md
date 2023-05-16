@@ -1,4 +1,4 @@
-Before start introducing the concepts of helpers and adapters, let's talk briefly about the reconciliation loop.
+Before introducing the concepts of helpers and adapters, let's talk briefly about the reconciliation loop.
 
 # The reconciliation loop
 
