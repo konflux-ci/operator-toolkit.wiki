@@ -2,7 +2,7 @@ The operator-toolkit framework uses two components to reconcile resources. The f
 
 # The reconciliation loop
 
-Controllers are the core of Kubernetes, and of any operator. The job of a controller is to ensure that, for any resources it is configured to watch, the actual state matches the desired one. The process of a controller taking the necessary actions to reach a desired state it's called reconciliation, and it occurs in the reconciliation loop.
+Controllers are the core of Kubernetes, and of any operator. The job of a controller is to ensure that, for any resources it is configured to watch, the actual state matches the desired one. The process of a controller taking the necessary actions to reach a desired state is called reconciliation, and it occurs in the reconciliation loop.
 
 Each controller is responsible for managing the state of a specific resource. The controller manager runs a control loop that allows each controller to run by invoking its `Reconcile()` method, which looks like the following:
 
