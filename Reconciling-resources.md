@@ -57,7 +57,7 @@ Every operation will return a single result, but there are seven results than ca
 
 ## Adapters
 
-Previously, the concept of `Adapter` is not explicitly defined within the framework. However, all operations are associated with an adapter. Now, let's delve into what these adapters are.
+Previously, it was mentioned that the concept of `Adapter` is not explicitly defined within the framework, although all operations are associated with an instance of it. Now, let's explore what these adapters actually are.
 
 Operations do not receive any arguments, yet it is still crucial to access certain information during the resource reconciliation process. This includes the client, context, and the resource itself, among other relevant information.
 
