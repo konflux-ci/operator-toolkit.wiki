@@ -28,13 +28,13 @@ Each of the subroutines will perform one of the actions the controller needs to 
 
 Every operation will return a single result, but there are seven results than can be used within an operation. Those are:
 
-* `ContinueProcessing`:
-* `Requeue`:
-* `RequeueAfter`:
-* `RequeueOnErrorOrContinue`:
-* `RequeueOnErrorOrStop`:
-* `RequeueWithError`:
-* `StopProcessing`:
+* `ContinueProcessing`: Continue processing the rest of operations defined in the Handler.
+* `Requeue`: Requeue the request.
+* `RequeueAfter`: Requeue the request after the specified delay.
+* `RequeueOnErrorOrContinue`: Requeue the request if something failed or continue processing the rest of operations.
+* `RequeueOnErrorOrStop`: Requeue the request if something failed or stop the reconciliation, preventing the execution of the remaining operations.
+* `RequeueWithError`: Requeue the request with the given error.
+* `StopProcessing`: Stop the reconciliation, preventing the execution of the remaining operations.
 
 # Using the Handler
 
