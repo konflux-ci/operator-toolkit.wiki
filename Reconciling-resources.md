@@ -36,7 +36,7 @@ The `EnsureFinalizersAreCalled` operation in the example above shows the signatu
 
 * Operations are exported methods attached to an `Adapter`.
 * No arguments are passed when called.
-* They return an OperationResults and an error.
+* They return an `OperationResults` and an error.
 
 For now, let's focus on what OperationResults are.
 
