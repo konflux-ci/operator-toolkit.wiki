@@ -81,6 +81,10 @@ func (c *Controller) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Resu
 }
 
 func (c *Controller) Register(mgr ctrl.Manager, log *logr.Logger, cluster cluster.Cluster) error {
+    c.client = mgr.GetClient()
+    c.log = log
+    c.log.WithName("foo")
+
     return ctrl.NewControllerManagedBy(mgr).
 		For(&v1alpha1.Foo{}).
 		Complete(r)
@@ -107,6 +111,10 @@ func (c *Controller) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Resu
 }
 
 func (c *Controller) Register(mgr ctrl.Manager, log *logr.Logger, cluster cluster.Cluster) error {
+    c.client = mgr.GetClient()
+    c.log = log
+    c.log.WithName("bar")
+
     return ctrl.NewControllerManagedBy(mgr).
 		For(&v1alpha1.Bar{}).
 		Complete(r)
