@@ -81,7 +81,9 @@ func (c *Controller) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Resu
 }
 
 func (c *Controller) Register(mgr ctrl.Manager, log *logr.Logger, cluster cluster.Cluster) error {
-    // code in your Operator-sdk's setupControllerWithManager function
+    return ctrl.NewControllerManagedBy(mgr).
+		For(&v1alpha1.Foo{}).
+		Complete(r)
 }
 
 func (c *Controller) SetupCache(mgr ctrl.Manager) error {
@@ -105,7 +107,9 @@ func (c *Controller) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Resu
 }
 
 func (c *Controller) Register(mgr ctrl.Manager, log *logr.Logger, cluster cluster.Cluster) error {
-    // code in your Operator-sdk's setupControllerWithManager function
+    return ctrl.NewControllerManagedBy(mgr).
+		For(&v1alpha1.Bar{}).
+		Complete(r)
 }
 ```
 
