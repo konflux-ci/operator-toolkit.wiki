@@ -6,28 +6,27 @@ When a controller watches a resource, it continuously monitors the state of that
 
 # Defining a new controller
 
-In [Operator-SDK](https://sdk.operatorframework.io/) we can create a new controller by executing the following command:
+It's assumed that [Operator-SDK](https://sdk.operatorframework.io/) is used to create the operators, but other frameworks can be used. For this reason it's better to go directly to the framework documentation to learn how to create a controller. The Operator-SDK tutorial documents the needed steps to create a type and add a controller.
 
-```
-operator-sdk create api --group test --version v1alpha1 --kind Foo --resource --controller
-```
-By utilizing this command, we can automatically generate the required code, significantly reducing the time and effort needed to set up and start quickly. With that in mind, we can modify this code to leverage the helpful utilities provided by this framework.
+While [Operator-SDK](https://sdk.operatorframework.io/) is commonly used for creating operators, alternative frameworks are available. To learn how to create a controller, it is recommended to refer to the documentation of the specific framework. The [Operator-SDK tutorial](https://sdk.operatorframework.io/docs/building-operators/golang/tutorial/) provides detailed instructions on creating a type and adding a controller.
 
 ## The Controller interface
 
 When defining a controller, there is one essential requirement: it must implement the `Reconciler` interface. In other words, it needs to provide a method that resembles the following:
 
 ```go
-func (s *aUserDefiniedStruct) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Result, error)
+func (s *aUserDefinedStruct) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Result, error)
 ```
 
-Once you have that, the way you structure your code is entirely up to your discretion.
+Once you have that, the way you structure your code is entirely at your discretion.
 
 Operator-toolkit takes a similar approach but utilizes the `Controller` interface. This interface mandates the definition of two methods. The first one is the `Reconcile` method shown above. In addition to this, a new function must be defined to register the controller, with the following signature:
 
 ```go
-func (s *aUserDefiniedStruct) Register(mgr ctrl.Manager, log *logr.Logger, cluster cluster.Cluster) error
+func (s *aUserDefinedStruct) Register(mgr ctrl.Manager, log *logr.Logger, cluster cluster.Cluster) error
 ```
+
+Later in the text, you will find an [illustrative example](#illustrative-example-and-best-practices) demonstrating the content that should be included in this function. In a straightforward scenario, you would register the client and logger within the user-defined struct. Following that, you would proceed to watch for a specific resource.
 
 ## Registering the controller
 
@@ -91,7 +90,11 @@ func (c *Controller) Register(mgr ctrl.Manager, log *logr.Logger, cluster cluste
 }
 
 func (c *Controller) SetupCache(mgr ctrl.Manager) error {
-    ...
+    indexFunc := func(obj client.Object) []string {
+        return []string{obj.(*v1alpha1.Foo).Spec.Bar}
+    }
+
+    return mgr.GetCache().IndexField(context.Background(), &v1alpha1.Foo{}, "spec.bar", indexFunc)
 }
 
 ```
