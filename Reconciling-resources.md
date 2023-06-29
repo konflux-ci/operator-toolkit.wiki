@@ -49,14 +49,14 @@ For now, let's focus on what results are.
 Every operation will return a single result, but there are seven results than can be used within an operation and that will affect the processing of the operations in different ways. They are:
 
 | Result                     | Behavior                                                                                                                                       |
-|----------------------------|------------------------------------------------------------------------------------------------------------------------------------------------|
-| `ContinueProcessing`       | Continue processing the rest of operations defined in the Handler.                                                                             |
-| `Requeue`                  | Requeue the request.                                                                                                                           |
-| `RequeueAfter`             | Requeue the request after the specified delay.                                                                                                 |
-| `RequeueOnErrorOrContinue` | Requeue the request if something failed or continue processing the rest of operations.                                                         |
-| `RequeueOnErrorOrStop`     | Requeue the request if something failed or force the reconciliation to stop immediately, preventing the execution of the remaining operations. |
-| `RequeueWithError`         | Requeue the request with the given error.                                                                                                      |
-| `StopProcessing`           | Force the reconciliation to stop immediately, preventing the execution of the remaining operations.                                            |
+|----------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------|
+| `ContinueProcessing`       | Continue processing the rest of operations defined in the Handler                                                                             |
+| `Requeue`                  | Requeue the request                                                                                                                           |
+| `RequeueAfter`             | Requeue the request after the specified delay                                                                                                 |
+| `RequeueOnErrorOrContinue` | Requeue the request if something failed or continue processing the rest of operations                                                         |
+| `RequeueOnErrorOrStop`     | Requeue the request if something failed or force the reconciliation to stop immediately, preventing the execution of the remaining operations |
+| `RequeueWithError`         | Requeue the request with the given error                                                                                                      |
+| `StopProcessing`           | Force the reconciliation to stop immediately, preventing the execution of the remaining operations                                            |
 
 ## Adapters
 
