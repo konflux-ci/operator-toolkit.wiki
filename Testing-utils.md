@@ -117,4 +117,4 @@ initializeMetrics = func() {
 
 In this snippet, the label names themselves are passed as values, as if they were actual values. The operator-toolkit treats label names as values, eliminating the need to come up with separate values for them. The `newHistogramReader` function is then called to generate the expected data for the metric. This expected data is compared with the actual data stored within the `FooDurationSeconds` metric.
 
-In case of using a counter metric, the code would be exactly the same, but we will use the `newCounterReader` function.
+When using a counter metric, the code remains the same, but we will utilize the `newCounterReader` function instead.
