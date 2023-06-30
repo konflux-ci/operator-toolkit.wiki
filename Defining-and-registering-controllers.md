@@ -86,7 +86,7 @@ func (c *Controller) Register(mgr ctrl.Manager, log *logr.Logger, cluster cluste
 
     return ctrl.NewControllerManagedBy(mgr).
 		For(&v1alpha1.Foo{}).
-		Complete(r)
+		Complete(c)
 }
 
 func (c *Controller) SetupCache(mgr ctrl.Manager) error {
@@ -120,7 +120,7 @@ func (c *Controller) Register(mgr ctrl.Manager, log *logr.Logger, cluster cluste
 
     return ctrl.NewControllerManagedBy(mgr).
 		For(&v1alpha1.Bar{}).
-		Complete(r)
+		Complete(c)
 }
 ```
 
