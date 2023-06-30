@@ -168,7 +168,7 @@ import (
 )
 
 func main() {
-    err := controller.SetupControllers(mgr, nil, controllers.EnabledControllers)
+    err := controller.SetupControllers(mgr, nil, controllers.EnabledControllers...)
     if err != nil {
         setupLog.Error(err, "unable to setup controllers")
         os.Exit(1)
