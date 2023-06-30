@@ -146,7 +146,13 @@ To improve code organization, it is recommended to separate the controller logic
 The controllers.go file, while not mandatory, can include a variable that defines the controllers to be registered.
 
 ```go
-var EnabledControllers = []Controller{
+import (
+    ...
+    "github.com/redhat-appstudio/operator-toolkit/controller"
+    ...
+)
+
+var EnabledControllers = []controller.Controller{
     &bar.Controller{},
     &foo.Controller{},
 } 
