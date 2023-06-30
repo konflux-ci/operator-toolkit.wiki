@@ -103,7 +103,7 @@ func (c *Controller) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Resu
         return ctrl.Result{}, err
     }
 
-    adapter := NewAdapter(ctx, r.Client, foo, logger)
+    adapter := NewAdapter(ctx, c.client, foo, logger)
 
     return controller.ReconcileHandler([]controller.Operation{
         adapter.EnsureFinalizersAreCalled,
