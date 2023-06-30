@@ -155,8 +155,14 @@ var EnabledControllers = []Controller{
 This way, the `main.go` file will only need to reference the variable when registering the controllers, allowing to enable or disable controllers without modifying the main file.
 
 ```go
+import (
+    ...
+    "github.com/redhat-appstudio/operator-toolkit/controller"
+    ...
+)
+
 func main() {
-    err := SetupControllers(mgr, nil, controllers.EnabledControllers)
+    err := controller.SetupControllers(mgr, nil, controllers.EnabledControllers)
     if err != nil {
         setupLog.Error(err, "unable to setup controllers")
         os.Exit(1)
