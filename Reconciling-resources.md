@@ -91,10 +91,10 @@ The `ReconcileHandler` in the operator-toolkit refers to a function that operate
 
 ```go
 func (c *Controller) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Result, error) {
-    logger := r.Log.WithValues("Foo", req.NamespacedName)
+    logger := c.log.WithValues("Foo", req.NamespacedName)
 	
     foo := &v1alpha1.Foo{}
-    err := r.Get(ctx, req.NamespacedName, foo)
+    err := c.client.Get(ctx, req.NamespacedName, foo)
     if err != nil {
         if errors.IsNotFound(err) {
             return ctrl.Result{}, nil
