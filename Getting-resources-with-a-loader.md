@@ -13,6 +13,7 @@ import (
     "context"
     "k8s.io/apimachinery/pkg/types"
     "sigs.k8s.io/controller-runtime/pkg/client"
+    toolkit "github.com/redhat-appstudio/operator-toolkit/loader"
 )
 
 type ObjectLoader interface {}
@@ -66,7 +67,7 @@ func (l *loader) GetBars(ctx context.Context, cli client.Client, foo *v1alpha1.F
 // GetFoo returns the Foo resource with the given name and namespace.
 func (l *loader) GetFoo(ctx context.Context, cli client.Client, name, namespace string) (*v1alpha1.Foo, error) {
     foo := &v1alpha1.Foo{}
-    return foo, getObject(name, namespace, cli, ctx, foo)
+    return foo, toolkit.GetObject(name, namespace, cli, ctx, foo)
 }
 ```
 
@@ -165,34 +166,19 @@ package loader
 
 import (
     "context"
+    toolkit "github.com/redhat-appstudio/operator-toolkit/loader"
     "sigs.k8s.io/controller-runtime/pkg/client"
     ...
 )
 
-type (
-    contextKey int
-    MockData   struct {
-        ContextKey contextKey
-        Err        error
-        Resource   any
-    }
-    mockLoader struct {
-        loader ObjectLoader
-    }
-)
+type mockLoader struct {
+    loader ObjectLoader
+}
 
 const (
-    FooContextKey  contextKey = iota
-    BarsContextKey contextKey = iota
+    FooContextKey  toolkit.ContextKey = iota
+    BarsContextKey toolkit.ContextKey = iota
 )
-
-func GetMockedContext(ctx context.Context, data []MockData) context.Context {
-    for _, mockData := range data {
-        ctx = context.WithValue(ctx, mockData.ContextKey, mockData)
-    }
-
-    return ctx
-}
 
 func NewMockLoader() ObjectLoader {
     return &mockLoader{
@@ -200,44 +186,20 @@ func NewMockLoader() ObjectLoader {
     }
 }
 
-// getMockedResourceAndErrorFromContext returns the mocked data found in the context passed as an argument. The data is
-// to be found in the contextDataKey key. If not there, a panic will be raised.
-func getMockedResourceAndErrorFromContext[T any](ctx context.Context, contextKey contextKey, _ T) (T, error) {
-    var resource T
-    var err error
-
-    value := ctx.Value(contextKey)
-    if value == nil {
-        panic("Mocked data not found in the context")
-    }
-
-    data, _ := value.(MockData)
-
-    if data.Resource != nil {
-        resource = data.Resource.(T)
-    }
-
-    if data.Err != nil {
-        err = data.Err
-    }
-
-    return resource, err
-}
-
 // GetBars returns the resource and error passed as values of the context.
-func (l *mockloader) GetBars(ctx context.Context, cli client.Client, foo *v1alpha1.Foo) ([]v1alpha1.Bar, error) {
+func (l *mockLoader) GetBars(ctx context.Context, cli client.Client, foo *v1alpha1.Foo) ([]v1alpha1.Bar, error) {
     if ctx.Value(BarsContextKey) == nil {
         return l.loader.GetBars(ctx, cli, foo)
     }
-    return getMockedResourceAndErrorFromContext(ctx, BarsContextKey, []v1alpha1.Bar{})
+    return toolkit.GetMockedResourceAndErrorFromContext(ctx, BarsContextKey, []v1alpha1.Bar{})
 }
 
 // GetFoo returns the resource and error passed as values of the context.
-func (l *mockloader) GetFoo(ctx context.Context, cli client.Client, name, namespace string) (*v1alpha1.Foo, error) {
+func (l *mockLoader) GetFoo(ctx context.Context, cli client.Client, name, namespace string) (*v1alpha1.Foo, error) {
     if ctx.Value(FooContextKey) == nil {
         return l.loader.GetFoo(ctx, cli, name, namespace)
     }
-    return getMockedResourceAndErrorFromContext(ctx, FooContextKey, &v1alpha1.Foo{})
+    return toolkit.GetMockedResourceAndErrorFromContext(ctx, FooContextKey, &v1alpha1.Foo{})
 }
 ```
 
@@ -258,7 +220,7 @@ Okay, let's assume that we are using the Ginkgo testing framework and we want to
         })
 
         It("should set the owner reference", func() {
-            adapter.ctx = loader.GetMockedContext(ctx, []loader.MockData{
+            adapter.ctx = toolkit.GetMockedContext(ctx, []toolkit.MockData{
                 {
                     ContextKey: loader.GetFooContextKey,
                     Resource: &v1alpha1.Foo{
