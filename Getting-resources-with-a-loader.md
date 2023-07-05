@@ -1,4 +1,4 @@
-When it comes to writing an operator, one of the most frequent tasks is retrieving resources from the cluster. This is often done at the start of the reconcile function to obtain the specific resource that requires reconciliation. However, in terms of what the operator-toolkit can provide in this aspect, the truth is that it offers nothing. At least when it comes to code.
+When it comes to writing an operator, one of the most frequent tasks is retrieving resources from the cluster. This is often done at the start of the reconcile function to obtain the specific resource that requires reconciliation. While operator-toolkit does offer some utility functions to assist in defining loaders, a significant portion of the work relies on the user's implementation. Now, let's discuss some best practices in this context!
 
 # Defining a loader
 
@@ -23,18 +23,9 @@ type loader struct{}
 func NewLoader() ObjectLoader {
     return &loader{}
 }
-
-// getObject loads an object from the cluster. This is a generic function that requires the object to be passed as an
-// argument. The object is modified during the invocation.
-func getObject(name, namespace string, cli client.Client, ctx context.Context, object client.Object) error {
-    return cli.Get(ctx, types.NamespacedName{
-        Name:      name,
-        Namespace: namespace,
-    }, object)
-}
 ```
 
-Let's delve into each section of this file. Firstly, we have an interface. It serves as the blueprint for our adapter, where we define all the different load methods that will be supported. Secondly, we define a loader that acts as the receiver for our loader methods. Lastly, we have a getObject function that is utilized in the fundamental loader functions.
+Let's delve into each section of this file. Firstly, we have an interface. It serves as the blueprint for our adapter, where we define all the different load methods that will be supported. Secondly, we define a loader that acts as the receiver for our loader methods.
 
 Seems confusing, right? To clarify, let's enhance this file by adding a couple of methods:
 
