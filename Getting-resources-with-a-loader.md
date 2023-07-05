@@ -1,4 +1,4 @@
-When it comes to writing an operator, one of the most frequent tasks is retrieving resources from the cluster. This is often done at the start of the reconcile function to obtain the specific resource that requires reconciliation. However, in terms of what the operator-toolkit can provide in this aspect, the truth is that it offers nothing. At least when it comes to code...
+When it comes to writing an operator, one of the most frequent tasks is retrieving resources from the cluster. This is often done at the start of the reconcile function to obtain the specific resource that requires reconciliation. However, in terms of what the operator-toolkit can provide in this aspect, the truth is that it offers nothing. At least when it comes to code.
 
 # Defining a loader
 
