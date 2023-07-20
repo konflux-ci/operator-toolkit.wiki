@@ -20,7 +20,7 @@ func (c *Controller) Register(mgr ctrl.Manager, log *logr.Logger, cluster cluste
 
 The `GenerationChangedPredicate` is a highly valuable predicate and while [controller-runtime](https://github.com/kubernetes-sigs/controller-runtime) offers other predicates to detect changes in annotations, labels, or resource versions, the list ends there.
 
-Operator-toolkit extends this list by providing the following additional predicates:
+Operator Toolkit extends this list by providing the following additional predicates:
 
 | Predicate                              | Behaviour                                                                       |
 |----------------------------------------|---------------------------------------------------------------------------------|
