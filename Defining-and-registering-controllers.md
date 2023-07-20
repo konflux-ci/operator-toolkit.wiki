@@ -20,7 +20,7 @@ func (s *aUserDefinedStruct) Reconcile(ctx context.Context, req ctrl.Request) (c
 
 Once you have that, the way you structure your code is entirely at your discretion.
 
-Operator-toolkit takes a similar approach but utilizes the `Controller` interface. This interface mandates the definition of two methods. The first one is the `Reconcile` method shown above. In addition to this, a new function must be defined to register the controller, with the following signature:
+Operator Toolkit takes a similar approach but utilizes the `Controller` interface. This interface mandates the definition of two methods. The first one is the `Reconcile` method shown above. In addition to this, a new function must be defined to register the controller, with the following signature:
 
 ```go
 func (s *aUserDefinedStruct) Register(mgr ctrl.Manager, log *logr.Logger, cluster cluster.Cluster) error
@@ -30,7 +30,7 @@ Later in the text, you will find an [illustrative example](#illustrative-example
 
 ## Registering the controller
 
-Once the controller is defined, it needs to be registered. Operator-toolkit provides a function that accepts a list of controllers to be registered in the specified order. This function automatically invokes all the Register methods, simplifying the main.go file and reducing code duplication by handling errors collectively.
+Once the controller is defined, it needs to be registered. Operator Toolkit provides a function that accepts a list of controllers to be registered in the specified order. This function automatically invokes all the Register methods, simplifying the main.go file and reducing code duplication by handling errors collectively.
 
 To register a controller, replace the boilerplate code in the main file with a call similar to this:
 
@@ -53,7 +53,7 @@ And that's about it. Once the operator is started, the controllers will be succe
 
 In some cases, we may need to index certain fields. For instance, if we want to list and filter resources based on a field in their spec, that field needs to be cached.
 
-While it's the developer's responsibility to perform this caching, operator-toolkit simplifies the process by providing guidance on where to set up the cache and when to call it. This is achieved by implementing the CacheInitializer interface, which requires the existence of a `SetupCache` method. Its signature is as follows:
+While it's the developer's responsibility to perform this caching, Operator Toolkit simplifies the process by providing guidance on where to set up the cache and when to call it. This is achieved by implementing the CacheInitializer interface, which requires the existence of a `SetupCache` method. Its signature is as follows:
 
 ```go
 SetupCache(mgr ctrl.Manager) error
