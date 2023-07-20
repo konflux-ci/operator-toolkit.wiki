@@ -4,7 +4,7 @@ Status conditions are typically represented as an array of condition objects wit
 
 These conditions can provide insights into various aspects of a resource, such as its availability, readiness, or error state. Common examples of status conditions include "Ready" for pods, "Ready" for nodes, or custom conditions defined by specific resources.
 
-The Operator-toolkit introduces two types to handle conditions in a consistent manner: ConditionType and ConditionReason. These types help standardize the handling of conditions across different resources.
+The Operator Toolkit introduces two types to handle conditions in a consistent manner: ConditionType and ConditionReason. These types help standardize the handling of conditions across different resources.
 
 Additionally, the toolkit includes two utility functions that assist in setting conditions on a resource. These functions simplify the process of adding or updating conditions by abstracting away the underlying implementation details. They provide a convenient way to handle conditions consistently and ensure that the necessary information is properly captured and recorded.
 
