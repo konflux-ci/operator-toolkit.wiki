@@ -1,4 +1,4 @@
-Writing tests is a critical aspect of developing an operator as it ensures the reliability and correctness of its functionality. To simplify this process, the operator-toolkit offers a set of utilities designed to assist developers in creating effective tests. These utilities can streamline the testing workflow by providing convenient functions and tools for common testing tasks.
+Writing tests is a critical aspect of developing an operator as it ensures the reliability and correctness of its functionality. To simplify this process, the Operator Toolkit offers a set of utilities designed to assist developers in creating effective tests. These utilities can streamline the testing workflow by providing convenient functions and tools for common testing tasks.
 
 # Using external CRDs
 
@@ -13,7 +13,7 @@ testEnv = &envtest.Environment{
 }
 ```
 
-To access external CRDs in addition to the ones defined within our operator, the operator-toolkit provides a convenient function called `GetRelativeDependencyPath`. This function relies on the dependencies specified in the `go.mod` file and enables us to reference those dependencies locally.
+To access external CRDs in addition to the ones defined within our operator, Operator Toolkit provides a convenient function called `GetRelativeDependencyPath`. This function relies on the dependencies specified in the `go.mod` file and enables us to reference those dependencies locally.
 
 By utilizing `GetRelativeDependencyPath`, we can ensure that the necessary external CRDs are available for testing purposes. This approach is beneficial not only for local testing but also for upstream CI workflows.
 
@@ -115,6 +115,6 @@ initializeMetrics = func() {
 }
 ```
 
-In this snippet, the label names themselves are passed as values, as if they were actual values. The operator-toolkit treats label names as values, eliminating the need to come up with separate values for them. The `newHistogramReader` function is then called to generate the expected data for the metric. This expected data is compared with the actual data stored within the `FooDurationSeconds` metric.
+In this snippet, the label names themselves are passed as values, as if they were actual values. Operator Toolkit treats label names as values, eliminating the need to come up with separate values for them. The `newHistogramReader` function is then called to generate the expected data for the metric. This expected data is compared with the actual data stored within the `FooDurationSeconds` metric.
 
 When using a counter metric, the code remains the same, but we will utilize the `newCounterReader` function instead.
