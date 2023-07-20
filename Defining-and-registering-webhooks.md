@@ -1,6 +1,6 @@
 Kubernetes webhooks play a crucial role in extending the capabilities and automation of Kubernetes clusters. Webhooks in Kubernetes are HTTP callbacks that allow external systems or applications to receive notifications and trigger actions in response to specific events or changes within the cluster. They provide a flexible and powerful mechanism for integrating custom logic and workflows into the Kubernetes ecosystem.
 
-In this section, we will learn how to define a Kubernetes webhook using the operator-toolkit.
+In this section, we will learn how to define a Kubernetes webhook using Operator Toolkit.
 
 # Defining a new webhook
 
