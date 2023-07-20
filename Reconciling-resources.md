@@ -1,4 +1,4 @@
-The operator-toolkit framework uses two components to reconcile resources. The first component is the `Handler`, a function responsible for executing a set of operations defined by the operator developers. The second component is the `Adapter`, which encompass a collection of operations designed to bring a given resource to its intended state. However, before jumping into these concepts, let's talk briefly about the reconciliation loop.
+The Operator Toolkit framework uses two components to reconcile resources. The first component is the `Handler`, a function responsible for executing a set of operations defined by the operator developers. The second component is the `Adapter`, which encompass a collection of operations designed to bring a given resource to its intended state. However, before jumping into these concepts, let's talk briefly about the reconciliation loop.
 
 # The reconciliation loop
 
@@ -18,13 +18,13 @@ So, what's a good way to do this? A good pattern is to have idempotent subroutin
 
 # Writing an Adapter
 
-Although there's nothing in operator-toolkit defining this name, `Adapter` is an important term wrapping up two entities: `Operations` and `OperationResults`.
+Although there's nothing in Operator Toolkit defining this name, `Adapter` is an important term wrapping up two entities: `Operations` and `OperationResults`.
 
 ## Operations
 
 As mentioned earlier, ensuring a robust Reconcile function is crucial, and one effective approach is through the utilization of subroutines. Each subroutine is responsible for executing a specific action required by the controller upon the creation or modification of a resource. Moreover, these subroutines exhibit idempotency by examining the necessity of an action and executing it only when necessary. If a particular action has already been executed, the corresponding subroutine simply remains inert.
 
-Within the operator-toolkit framework, these subroutines are referred to as `Operations` and are defined inside the adapters. To provide a concrete example, consider the following operation:
+Within the Operator Toolkit framework, these subroutines are referred to as `Operations` and are defined inside the adapters. To provide a concrete example, consider the following operation:
 
 ```go
 func (a *adapter) EnsureFooIsProcessed() (reconciler.OperationResult, error) {
@@ -87,7 +87,7 @@ func NewAdapter(ctx context.Context, client client.Client, foo *v1alpha1.Foo, lo
 
 # Using the Handler
 
-The `ReconcileHandler` in the operator-toolkit refers to a function that operates within the `Reconcile` method. Its primary role is to execute the `Operations` defined in the `Adapter`. This critical component acts as the final piece that brings all elements together in a cohesive manner. To further clarify its functionality, let's examine an example.
+The `ReconcileHandler` in Operator Toolkit refers to a function that operates within the `Reconcile` method. Its primary role is to execute the `Operations` defined in the `Adapter`. This critical component acts as the final piece that brings all elements together in a cohesive manner. To further clarify its functionality, let's examine an example.
 
 ```go
 func (c *Controller) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Result, error) {
