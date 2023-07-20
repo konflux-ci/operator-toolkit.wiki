@@ -1,4 +1,4 @@
-When it comes to writing an operator, one of the most frequent tasks is retrieving resources from the cluster. This is often done at the start of the reconcile function to obtain the specific resource that requires reconciliation. While operator-toolkit does offer some utility functions to assist in defining loaders, a significant portion of the work relies on the user's implementation. Now, let's discuss some best practices in this context!
+When it comes to writing an operator, one of the most frequent tasks is retrieving resources from the cluster. This is often done at the start of the reconcile function to obtain the specific resource that requires reconciliation. While Operator Toolkit does offer some utility functions to assist in defining loaders, a significant portion of the work relies on the user's implementation. Now, let's discuss some best practices in this context!
 
 # Defining a loader
 
