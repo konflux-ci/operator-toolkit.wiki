@@ -75,7 +75,7 @@ type adapter struct {
     // more fields can be added if needed
 }
 
-func NewAdapter(ctx context.Context, client client.Client, foo *v1alpha1.Foo, logger logr.Logger) *adapter {
+func newAdapter(ctx context.Context, client client.Client, foo *v1alpha1.Foo, logger logr.Logger) *adapter {
     return &adapter{
         client: client,
         ctx:    ctx,
@@ -103,7 +103,7 @@ func (c *Controller) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Resu
         return ctrl.Result{}, err
     }
 
-    adapter := NewAdapter(ctx, c.client, foo, logger)
+    adapter := newAdapter(ctx, c.client, foo, logger)
 
     return controller.ReconcileHandler([]controller.Operation{
         adapter.EnsureFinalizersAreCalled,
